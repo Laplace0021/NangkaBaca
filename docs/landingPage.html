@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NangkaBaca — Aplikasi Baca untuk Anak</title>
+<meta name="description" content="NangkaBaca: aplikasi membaca &amp; kuis untuk anak. Baca offline, kuis otomatis dari AI, aman tanpa iklan. Gratis untuk Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+<style>
+  :root{
+    --ink:#12233D;
+    --ink-soft:#4B5B70;
+    --blue:#2E6BE6;
+    --blue-deep:#173E9E;
+    --blue-ink:#0F2C63;
+    --sky-50:#F2F7FF;
+    --sky-100:#E4EFFF;
+    --sky-200:#CFE2FF;
+    --yellow:#FFC93C;
+    --yellow-deep:#F2A900;
+    --green:#3DBE6C;
+    --white:#FFFFFF;
+    --shadow-soft: 0 20px 45px -25px rgba(15,44,99,.35);
+    --shadow-btn: 0 14px 30px -10px rgba(46,107,230,.55);
+    --radius-lg: 28px;
+    --radius-md: 20px;
+    --radius-sm: 14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:"Baloo 2", "Plus Jakarta Sans", sans-serif;
+    font-weight:700;
+    line-height:1.05;
+    margin:0;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  section{position:relative;}
+  .wrap{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding-inline:24px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.02em;
+    color:var(--blue-deep);
+    background:var(--white);
+    border:1.5px solid var(--sky-200);
+    padding:7px 16px 7px 12px;
+    border-radius:999px;
+    box-shadow:0 6px 18px -12px rgba(15,44,99,.3);
+  }
+
+  /* ---------- Jackfruit-rind texture (signature motif) ---------- */
+  .rind-texture{
+    position:absolute; inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 8px 8px, rgba(255,201,60,.16) 0 2.6px, transparent 2.7px),
+      radial-gradient(circle at 26px 26px, rgba(61,190,108,.12) 0 2.6px, transparent 2.7px);
+    background-size: 36px 36px, 36px 36px;
+    background-position: 0 0, 18px 18px;
+    mask-image: linear-gradient(to bottom, black, transparent 92%);
+  }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .35s ease, box-shadow .35s ease, background .35s ease;
+  }
+  .nav.scrolled{
+    border-bottom-color:var(--sky-200);
+    box-shadow:0 10px 30px -22px rgba(15,44,99,.5);
+    background:rgba(255,255,255,.92);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-block:16px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:"Baloo 2",sans-serif; font-weight:700; font-size:20px; color:var(--ink);}
+  .brand-mark{
+    width:38px; height:38px; border-radius:11px;
+    display:grid; place-items:center;
+    overflow:hidden;
+    box-shadow:0 8px 16px -8px rgba(15,68,133,.55);
+    flex-shrink:0;
+  }
+  .brand-mark img{width:100%; height:100%; object-fit:cover;}
+  .nav-links{display:flex; align-items:center; gap:34px; font-weight:600; font-size:15px; color:var(--ink-soft);}
+  .nav-links a{position:relative; padding-block:4px;}
+  .nav-links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px;
+    background:var(--blue); border-radius:2px;
+    transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-links a.active{color:var(--blue-deep);}
+  .nav-links a.active::after{transform:scaleX(1);}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--blue); color:#fff; font-weight:700; font-size:14px;
+    padding:10px 20px; border-radius:999px;
+    box-shadow:var(--shadow-btn);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 18px 34px -12px rgba(46,107,230,.6);}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0; border-radius:2px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:78px;
+    background:linear-gradient(180deg, var(--sky-50) 0%, var(--sky-100) 62%, var(--white) 100%);
+    overflow:hidden;
+  }
+  .hero-inner{
+    text-align:center;
+    display:flex; flex-direction:column; align-items:center;
+    padding-bottom:52px;
+  }
+  .hero h1{
+    font-size:clamp(52px, 9vw, 108px);
+    color:var(--blue-ink);
+    margin-top:22px;
+    letter-spacing:-.01em;
+  }
+  .hero .tagline{
+    font-family:"Baloo 2",sans-serif;
+    font-weight:600;
+    font-size:clamp(20px, 2.6vw, 28px);
+    color:var(--blue-deep);
+    margin-top:10px;
+  }
+  .hero p.sub{
+    max-width:560px;
+    margin:16px auto 0;
+    font-size:17px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+
+  .hero-illustration{
+    width:min(360px, 72vw);
+    margin:34px auto 6px;
+    position:relative;
+  }
+  .float-slow{animation:float 6s ease-in-out infinite;}
+  .float-med{animation:float 4.5s ease-in-out infinite;}
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+  .sparkle{animation:twinkle 2.6s ease-in-out infinite;}
+  @keyframes twinkle{
+    0%,100%{opacity:.25; transform:scale(.85);}
+    50%{opacity:1; transform:scale(1.1);}
+  }
+
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:12px;
+    background:linear-gradient(180deg, #3676F0, var(--blue-deep));
+    color:#fff; font-weight:700; font-size:17px;
+    padding:16px 32px; border-radius:16px;
+    box-shadow:var(--shadow-btn);
+    border:none; cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 22px 40px -12px rgba(46,107,230,.6);}
+  .btn-primary svg{flex-shrink:0;}
+  .hero-cta{margin-top:8px; display:flex; flex-direction:column; align-items:center; gap:14px;}
+  .version-chip{
+    font-size:13px; font-weight:600; color:var(--ink-soft);
+    background:#fff; border:1px solid var(--sky-200);
+    padding:6px 14px; border-radius:999px;
+  }
+
+  .hero-strip{
+    margin-top:56px;
+    display:grid; grid-template-columns:repeat(3,1fr);
+    max-width:920px; width:100%; margin-inline:auto;
+    border-top:1px solid var(--sky-200);
+    padding-top:36px;
+  }
+  .strip-item{
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    padding-inline:16px; text-align:center;
+    border-left:1px solid var(--sky-200);
+  }
+  .strip-item:first-child{border-left:none;}
+  .strip-icon{
+    width:46px; height:46px; border-radius:13px;
+    display:grid; place-items:center;
+    background:var(--sky-100); color:var(--blue-deep);
+  }
+  .strip-item h3{font-family:"Plus Jakarta Sans",sans-serif; font-size:15px; font-weight:700;}
+  .strip-item p{margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.03s;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.11s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.19s;}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.27s;}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.35s;}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:.43s;}
+
+  /* ---------- Section heads ---------- */
+  .section-head{text-align:center; max-width:600px; margin:0 auto 48px;}
+  .section-head h2{font-size:clamp(30px,4vw,42px); color:var(--blue-ink); margin-top:14px;}
+  .section-head p{margin-top:12px; color:var(--ink-soft); font-size:16px; line-height:1.6;}
+
+  /* ---------- Features ---------- */
+  .features{padding-block:110px;}
+  .feature-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  .feature-card{
+    background:var(--white);
+    border:1px solid var(--sky-200);
+    border-radius:var(--radius-md);
+    padding:30px 26px;
+    box-shadow:var(--shadow-soft);
+    transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  }
+  .feature-card:hover{transform:translateY(-6px); box-shadow:0 30px 50px -25px rgba(15,44,99,.4); border-color:var(--sky-200);}
+  .feature-icon{
+    width:52px; height:52px; border-radius:15px;
+    display:grid; place-items:center; margin-bottom:18px;
+  }
+  .feature-card h3{font-family:"Plus Jakarta Sans",sans-serif; font-size:17.5px; font-weight:700; color:var(--ink);}
+  .feature-card p{margin:10px 0 0; font-size:14.5px; line-height:1.65; color:var(--ink-soft);}
+
+  .ic-blue{background:var(--sky-100); color:var(--blue-deep);}
+  .ic-yellow{background:#FFF4D6; color:var(--yellow-deep);}
+  .ic-green{background:#E1F7E9; color:#1F9350;}
+
+  /* ---------- Screens showcase ---------- */
+  .screens{
+    padding-block:110px;
+    background:var(--sky-50);
+  }
+  .screens-row{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+    max-width:1000px; margin:0 auto;
+  }
+  .phone{
+    background:var(--ink); border-radius:34px; padding:12px;
+    box-shadow:0 40px 60px -30px rgba(15,44,99,.45);
+    transition:transform .3s ease;
+  }
+  .phone:hover{transform:translateY(-8px) rotate(0deg);}
+  .phone:nth-child(1){transform:rotate(-3deg);}
+  .phone:nth-child(2){transform:translateY(-14px);}
+  .phone:nth-child(3){transform:rotate(3deg);}
+  .phone:nth-child(1):hover, .phone:nth-child(3):hover{transform:translateY(-8px) rotate(0deg);}
+  .phone:nth-child(2):hover{transform:translateY(-22px);}
+  .phone-screen{
+    background:var(--white); border-radius:24px; overflow:hidden;
+    aspect-ratio:9/18.5;
+  }
+  .screen-cap{text-align:center; margin-top:18px; font-size:14px; font-weight:700; color:var(--blue-deep);}
+
+  /* ---------- About ---------- */
+  .about{padding-block:110px;}
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+  }
+  .about-card{
+    background:linear-gradient(155deg, var(--blue-ink), var(--blue-deep));
+    border-radius:var(--radius-lg);
+    padding:44px 40px;
+    color:#fff;
+    position:relative; overflow:hidden;
+    box-shadow:0 40px 70px -30px rgba(15,44,99,.55);
+  }
+  .about-card .rind-texture{
+    background-image:
+      radial-gradient(circle at 8px 8px, rgba(255,201,60,.25) 0 2.6px, transparent 2.7px),
+      radial-gradient(circle at 26px 26px, rgba(255,255,255,.14) 0 2.6px, transparent 2.7px);
+    mask-image:none;
+  }
+  .about-card h3{font-size:26px; position:relative;}
+  .about-card p{position:relative; margin-top:14px; font-size:15px; line-height:1.75; color:#D7E4FF;}
+  .about-badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; position:relative;}
+  .about-badges span{
+    font-size:12.5px; font-weight:700; background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.22);
+    padding:7px 13px; border-radius:999px;
+  }
+  .about-text .eyebrow{margin-bottom:16px;}
+  .about-text h2{font-size:clamp(28px,3.6vw,38px); color:var(--blue-ink);}
+  .about-text p{margin-top:16px; font-size:16px; line-height:1.75; color:var(--ink-soft);}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    padding-block:100px;
+    background:linear-gradient(155deg, var(--blue-ink) 0%, var(--blue-deep) 55%, var(--blue) 100%);
+    position:relative; overflow:hidden;
+    text-align:center;
+  }
+  .cta-band h2{color:#fff; font-size:clamp(30px,4.4vw,46px);}
+  .cta-band p{color:#CFE0FF; max-width:480px; margin:16px auto 0; font-size:16px; line-height:1.6;}
+  .cta-band .btn-primary{
+    margin-top:34px;
+    background:#fff; color:var(--blue-deep);
+    box-shadow:0 20px 44px -14px rgba(0,0,0,.35);
+  }
+  .cta-band .btn-primary:hover{box-shadow:0 26px 54px -14px rgba(0,0,0,.4);}
+  .cta-note{margin-top:16px; font-size:13px; color:#AFC6F0;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:48px 0 34px; text-align:center;}
+  .footer-brand{display:flex; align-items:center; justify-content:center; gap:9px; font-family:"Baloo 2",sans-serif; font-weight:700; font-size:17px; color:var(--ink);}
+  .footer-links{display:flex; justify-content:center; gap:26px; margin-top:18px; font-size:14px; font-weight:600; color:var(--ink-soft);}
+  .footer-links a:hover{color:var(--blue-deep);}
+  footer .copy{margin-top:22px; font-size:13px; color:#8493A8;}
+  footer .copy span{color:#E05B6B;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .feature-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .about-card{order:2;}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed; inset:64px 16px auto 16px;
+      background:#fff; border-radius:18px; border:1px solid var(--sky-200);
+      flex-direction:column; align-items:flex-start; gap:4px;
+      padding:14px; box-shadow:0 24px 50px -20px rgba(15,44,99,.4);
+      transform-origin:top right;
+      transform:scale(.96); opacity:0; pointer-events:none;
+      transition:transform .2s ease, opacity .2s ease;
+    }
+    .nav-links.open{transform:scale(1); opacity:1; pointer-events:auto;}
+    .nav-links a{padding:10px 8px; width:100%;}
+    .nav-cta{display:none;}
+    .nav-links .nav-cta-mobile{display:inline-flex; margin-top:6px;}
+    .nav-toggle{display:block;}
+    .feature-grid, .screens-row{grid-template-columns:1fr; max-width:360px; margin-inline:auto;}
+    .phone{transform:none !important;}
+    .hero-strip{grid-template-columns:1fr; gap:24px;}
+    .strip-item{border-left:none; border-top:1px solid var(--sky-200); padding-top:20px;}
+    .strip-item:first-child{border-top:none; padding-top:0;}
+  }
+
+  /* Keyboard focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--yellow-deep); outline-offset:3px; border-radius:6px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt=""></span>
+      NangkaBaca
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#top" class="active">Beranda</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#unduh" class="nav-cta nav-cta-mobile">Unduh Sekarang</a>
+    </div>
+    <a href="#unduh" class="nav-cta">Unduh Sekarang</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="rind-texture" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow reveal in">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5H22L16 14L18.5 21.5L12 17L5.5 21.5L8 14L2 9.5H9.5L12 2Z" fill="#F2A900"/></svg>
+      Untuk anak usia 6–15 tahun
+    </div>
+    <h1 class="reveal in">NangkaBaca</h1>
+    <p class="tagline reveal in">Aplikasi Baca untuk Anak</p>
+    <p class="sub reveal in">Membaca jadi menyenangkan, belajar jadi lebih mudah — lengkap dengan kuis otomatis, kuis duel antar teman, dan papan peringkat di setiap buku.</p>
+
+    <div class="hero-illustration reveal in" aria-hidden="true">
+      <svg viewBox="0 0 400 340" width="100%">
+        <ellipse cx="200" cy="308" rx="130" ry="16" fill="#CFE2FF"/>
+        <g class="float-slow">
+          <path d="M70 230 Q60 150 100 120 Q95 90 130 80" stroke="#BEDCC9" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <ellipse cx="128" cy="78" rx="22" ry="13" fill="#8FD1A8" transform="rotate(-30 128 78)"/>
+        </g>
+        <g class="float-med">
+          <path d="M330 235 Q345 160 305 128 Q312 98 280 86" stroke="#BEDCC9" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <ellipse cx="282" cy="84" rx="22" ry="13" fill="#8FD1A8" transform="rotate(35 282 84)"/>
+        </g>
+        <g transform="translate(255,255)">
+          <ellipse cx="0" cy="18" rx="34" ry="15" fill="#FFC93C"/>
+          <ellipse cx="26" cy="6" rx="30" ry="13" fill="#FFDB80"/>
+        </g>
+        <g transform="translate(150,140)">
+          <ellipse cx="50" cy="150" rx="70" ry="12" fill="#E4EFFF"/>
+          <circle cx="50" cy="34" r="34" fill="#2B2438"/>
+          <circle cx="50" cy="40" r="27" fill="#FFDCC2"/>
+          <circle cx="40" cy="40" r="2.6" fill="#2B2438"/>
+          <circle cx="60" cy="40" r="2.6" fill="#2B2438"/>
+          <path d="M42 48 Q50 54 58 48" stroke="#2B2438" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M18 30 Q50 12 82 30 L82 40 Q50 24 18 40 Z" fill="#2B2438"/>
+          <path d="M10 84 Q50 64 90 84 L90 138 Q50 118 10 138 Z" fill="#2E6BE6"/>
+          <path d="M50 84 L50 138" stroke="#173E9E" stroke-width="2"/>
+          <path d="M22 96 L44 90 M22 108 L44 102 M22 120 L44 114" stroke="#9DBFF6" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M56 90 L78 96 M56 102 L78 108 M56 114 L78 120" stroke="#9DBFF6" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M10 138 Q10 158 26 164 L26 150 Q16 146 10 138Z" fill="#FFDCC2"/>
+          <path d="M90 138 Q90 158 74 164 L74 150 Q84 146 90 138Z" fill="#FFDCC2"/>
+          <circle cx="24" cy="162" r="7" fill="#F4F6FA" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="76" cy="162" r="7" fill="#F4F6FA" stroke="#CBD5E1" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(280,150)" class="float-med">
+          <rect x="-14" y="-9" width="28" height="22" rx="3" fill="#8FD1A8"/>
+          <rect x="-11" y="-2" width="22" height="15" rx="2" fill="#3DBE6C"/>
+          <rect x="-9" y="4" width="18" height="10" rx="1.5" fill="#FFC93C"/>
+        </g>
+        <circle class="sparkle" cx="60" cy="90" r="4" fill="#FFC93C"/>
+        <circle class="sparkle" cx="340" cy="95" r="3" fill="#3DBE6C" style="animation-delay:.8s"/>
+        <circle class="sparkle" cx="345" cy="200" r="4" fill="#2E6BE6" style="animation-delay:1.4s"/>
+      </svg>
+    </div>
+
+    <div class="hero-cta reveal in" id="unduh">
+      <a href="https://drive.google.com/uc?export=download&id=14O715nUQN1YBCs8F98wO5iGhgnXornI4" class="btn-primary" id="downloadBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17.6 9.48l1.84-3.18a.5.5 0 00-.87-.5l-1.86 3.23a10.9 10.9 0 00-9.42 0L5.43 5.8a.5.5 0 00-.87.5L6.4 9.48A10.03 10.03 0 002 17h20a10.03 10.03 0 00-4.4-7.52zM8 14a1.25 1.25 0 110-2.5A1.25 1.25 0 018 14zm8 0a1.25 1.25 0 110-2.5A1.25 1.25 0 0116 14z" fill="currentColor"/></svg>
+        Download untuk Android
+      </a>
+      <span class="version-chip">Versi Terbaru 1.0.0 · Gratis</span>
+    </div>
+
+    <div class="hero-strip reveal-stagger in">
+      <div class="strip-item">
+        <div class="strip-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5.5C4 5.5 8 4 12 5.5V20C8 18.5 4 20 4 20V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 5.5C20 5.5 16 4 12 5.5V20C16 18.5 20 20 20 20V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Buku Anak Berkualitas</h3>
+        <p>Koleksi cerita &amp; buku edukasi pilihan.</p>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3.5v5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5v-5L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Aman untuk Anak</h3>
+        <p>Konten ramah anak, tanpa iklan.</p>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.5-8.5C.7 8.8 2.4 5 6 5c2 0 3.5 1.2 4 2.5C10.5 6.2 12 5 14 5c3.6 0 5.3 3.8 3.5 7.5C19 16.65 12 21 12 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Belajar Menyenangkan</h3>
+        <p>Desain sederhana agar anak betah membaca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="fitur">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Fitur</span>
+      <h2>Semua yang dibutuhkan untuk membaca &amp; belajar</h2>
+      <p>Dari rak buku sampai kuis seru bareng teman — semua dalam satu aplikasi.</p>
+    </div>
+    <div class="feature-grid reveal-stagger">
+      <div class="feature-card">
+        <div class="feature-icon ic-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 6c2.5-1 5.5-1 8 0v14c-2.5-1-5.5-1-8 0V6zM20 6c-2.5-1-5.5-1-8 0v14c2.5-1 5.5-1 8 0V6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+        <h3>Baca Offline, Sinkron Otomatis</h3>
+        <p>Unduh buku dan baca tanpa koneksi internet. Progres membaca tersimpan dan otomatis tersinkron saat online lagi.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-yellow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3a5 5 0 015 5c0 2.2-1.3 3.4-2.1 4.3-.6.7-.9 1.1-.9 2.2h-4c0-1.1-.3-1.5-.9-2.2C8.3 11.4 7 10.2 7 8a5 5 0 015-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 18h4M10.5 21h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Kuis Otomatis dari AI</h3>
+        <p>Setiap buku punya kuis yang dibuat otomatis dari isi ceritanya, jadi anak benar-benar memahami apa yang baru dibaca.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 3l5 5-3 3-5-5 3-3zM18 3l-5 5 3 3 5-5-3-3zM8 11l8 8M11 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="19" r="2" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="19" r="2" stroke="currentColor" stroke-width="1.7"/></svg></div>
+        <h3>Kuis Duel Bareng Teman</h3>
+        <p>Tantang teman adu kuis dari buku yang sudah sama-sama dibaca. Belajar jadi terasa seperti main.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 21V10M13 21V4M18 21v-7M4 21h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Papan Peringkat</h3>
+        <p>Kumpulkan poin dari setiap buku dan kuis yang diselesaikan — memacu semangat untuk terus membaca.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-yellow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3.5v5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5v-5L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Aman &amp; Tanpa Iklan</h3>
+        <p>Semua konten dikurasi khusus untuk anak. Tidak ada iklan atau konten yang tidak sesuai.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18" cy="9" r="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 20c.5-2.3 1.8-3.7 3.6-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Dashboard Progress</h3>
+        <p>Pantau progres membaca dan pencapaian anak dengan mudah, kapan saja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screens">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tampilan Aplikasi</span>
+      <h2>Ringan, ramah, dan mudah dipakai anak</h2>
+    </div>
+    <div class="screens-row reveal-stagger">
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <svg viewBox="0 0 220 460" width="100%" height="100%">
+              <rect width="220" height="460" fill="#F2F7FF"/>
+              <rect x="18" y="26" width="120" height="16" rx="4" fill="#12233D"/>
+              <rect x="18" y="50" width="80" height="10" rx="3" fill="#8FA6C7"/>
+              <g transform="translate(18,78)">
+                <rect width="82" height="112" rx="12" fill="#2E6BE6"/>
+                <rect x="98" width="82" height="112" rx="12" fill="#FFC93C"/>
+                <rect y="128" width="82" height="112" rx="12" fill="#3DBE6C"/>
+                <rect x="98" y="128" width="82" height="112" rx="12" fill="#9DBFF6"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="screen-cap">Perpustakaan</p>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <svg viewBox="0 0 220 460" width="100%" height="100%">
+              <rect width="220" height="460" fill="#FFFFFF"/>
+              <rect x="18" y="24" width="184" height="230" rx="10" fill="#F2F7FF" stroke="#CFE2FF" stroke-width="2"/>
+              <rect x="34" y="46" width="90" height="10" rx="3" fill="#12233D"/>
+              <rect x="34" y="68" width="150" height="7" rx="3" fill="#B9C8DE"/>
+              <rect x="34" y="84" width="150" height="7" rx="3" fill="#B9C8DE"/>
+              <rect x="34" y="100" width="110" height="7" rx="3" fill="#B9C8DE"/>
+              <rect x="34" y="126" width="150" height="7" rx="3" fill="#B9C8DE"/>
+              <rect x="34" y="142" width="150" height="7" rx="3" fill="#B9C8DE"/>
+              <rect x="34" y="158" width="90" height="7" rx="3" fill="#B9C8DE"/>
+              <rect x="18" y="270" width="184" height="30" rx="15" fill="#E4EFFF"/>
+              <rect x="26" y="280" width="60" height="10" rx="5" fill="#2E6BE6"/>
+              <circle cx="188" cy="285" r="9" fill="#2E6BE6"/>
+            </svg>
+          </div>
+        </div>
+        <p class="screen-cap">Halaman Membaca</p>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <svg viewBox="0 0 220 460" width="100%" height="100%">
+              <rect width="220" height="460" fill="#0F2C63"/>
+              <rect x="18" y="28" width="140" height="14" rx="4" fill="#fff"/>
+              <rect x="18" y="52" width="90" height="9" rx="3" fill="#9DBFF6"/>
+              <g transform="translate(18,86)">
+                <rect width="184" height="58" rx="12" fill="#173E9E"/>
+                <circle cx="30" cy="29" r="16" fill="#FFC93C"/>
+                <rect x="56" y="18" width="90" height="8" rx="3" fill="#fff"/>
+                <rect x="56" y="32" width="60" height="7" rx="3" fill="#9DBFF6"/>
+              </g>
+              <g transform="translate(18,158)">
+                <rect width="184" height="58" rx="12" fill="#2E6BE6"/>
+                <circle cx="30" cy="29" r="16" fill="#3DBE6C"/>
+                <rect x="56" y="18" width="90" height="8" rx="3" fill="#fff"/>
+                <rect x="56" y="32" width="60" height="7" rx="3" fill="#CFE2FF"/>
+              </g>
+              <g transform="translate(18,230)">
+                <rect width="184" height="58" rx="12" fill="#173E9E"/>
+                <circle cx="30" cy="29" r="16" fill="#9DBFF6"/>
+                <rect x="56" y="18" width="90" height="8" rx="3" fill="#fff"/>
+                <rect x="56" y="32" width="60" height="7" rx="3" fill="#9DBFF6"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="screen-cap">Kuis Duel &amp; Peringkat</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="tentang">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <span class="eyebrow">Tentang</span>
+      <h2>Dibuat untuk anak-anak Desa Nangkakoneng</h2>
+      <p>NangkaBaca dikembangkan oleh Kelompok KKN 7E sebagai bagian dari program literasi digital untuk anak-anak di Desa Nangkakoneng, Sukabumi.</p>
+      <p>Namanya terinspirasi dari nangka — buah yang tumbuh subur di desa ini. Harapannya sama: semangat membaca anak-anak di sini terus tumbuh, sampai berbuah manis.</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="rind-texture" aria-hidden="true"></div>
+      <h3>Program Literasi Kelompok 7E</h3>
+      <p>Bagian dari kegiatan pengabdian masyarakat, dirancang bersama untuk mendukung kebiasaan membaca sejak dini di Desa Nangkakoneng.</p>
+      <div class="about-badges">
+        <span>📍 Desa Nangkakoneng, Sukabumi</span>
+        <span>🎓 KKN Kelompok 7E</span>
+        <span>💙 Gratis untuk semua</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="rind-texture" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <h2>Ayo mulai membaca hari ini</h2>
+    <p>Unduh NangkaBaca sekarang — gratis, aman, dan tanpa iklan untuk anak Indonesia.</p>
+    <a href="https://drive.google.com/uc?export=download&id=14O715nUQN1YBCs8F98wO5iGhgnXornI4" class="btn-primary" id="downloadBtn2">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17.6 9.48l1.84-3.18a.5.5 0 00-.87-.5l-1.86 3.23a10.9 10.9 0 00-9.42 0L5.43 5.8a.5.5 0 00-.87.5L6.4 9.48A10.03 10.03 0 002 17h20a10.03 10.03 0 00-4.4-7.52zM8 14a1.25 1.25 0 110-2.5A1.25 1.25 0 018 14zm8 0a1.25 1.25 0 110-2.5A1.25 1.25 0 0116 14z" fill="currentColor"/></svg>
+      Download untuk Android
+    </a>
+    <p class="cta-note">Versi 1.0.0 · Membutuhkan Android</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">
+      <span class="brand-mark" style="width:30px;height:30px;border-radius:9px;" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt=""></span>
+      NangkaBaca
+    </div>
+    <div class="footer-links">
+      <a href="#top">Beranda</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#tentang">Tentang</a>
+    </div>
+    <p class="copy">NangkaBaca © 2026 · Dibuat dengan <span>❤</span> oleh KKN Kelompok 7E untuk anak-anak Indonesia</p>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  }, { passive: true });
+
+  // Mobile menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal:not(.in), .reveal-stagger:not(.in)');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
